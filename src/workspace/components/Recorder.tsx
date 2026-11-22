@@ -1,46 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect } from 'react'
 import { IconMicrophone, IconSquareFilled, IconXFilled } from '@tabler/icons-react'
+import type { Player } from '../types'
+import { useRecorder } from '../hooks/useRecorder'
 import '../css/Recorder.css'
 
-export default function Recorder() {
-  const [isRecording, setIsRecording] = useState(false)
-  const [recordedUrl, setRecordedUrl] = useState('')
-  const mediaStream = useRef<MediaStream>(null)
-  const mediaRecorder = useRef<MediaRecorder>(null)
-  const chunks = useRef<Blob[]>([])
+type RecorderProps = {
+  player: Player
+}
 
-  const startRecording = async () => {
-    try {
-      console.log('record')
-      setIsRecording(true)
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-      mediaStream.current = stream
-      mediaRecorder.current = new MediaRecorder(stream)
-      mediaRecorder.current.ondataavailable = (e) => {
-        if (e.data.size > 0) chunks.current.push(e.data)
-      }
-      mediaRecorder.current.onstop = () => {
-        const recordedBlob = new Blob(chunks.current, { type: 'audio/webm' })
-        const url = URL.createObjectURL(recordedBlob)
-        setRecordedUrl(url)
-        chunks.current = []
-      }
-      mediaRecorder.current.start()
-    } catch (error) {
-      console.error('Error accessing microphone:', error)
-    }
-  }
-
-  const stopRecording = () => {
-    console.log('lets go')
-    setIsRecording(false)
-    if (mediaRecorder.current && mediaRecorder.current.state === 'recording') {
-      mediaRecorder.current.stop()
-    }
-    if (mediaStream.current) {
-      mediaStream.current.getTracks().forEach((track) => track.stop())
-    }
-  }
+export default function Recorder({ player }: RecorderProps) {
+  const segment = player.state.activeLoops.find((loop) => loop.isCurrent && !loop.isPending)
+  const segmentKey = `rec:${segment?.id}`
+  const recorder = useRecorder(segmentKey)
 
   useEffect(() => {
     const keyDown = async (e: KeyboardEvent) => {
@@ -49,10 +20,10 @@ export default function Recorder() {
       e.preventDefault()
 
       if (e.code === 'KeyR') {
-        if (isRecording) {
-          stopRecording()
+        if (recorder.isRecording) {
+          recorder.stop()
         } else {
-          await startRecording()
+          await recorder.start()
         }
       }
     }
@@ -62,25 +33,27 @@ export default function Recorder() {
     window.addEventListener('keydown', handleKeyDown)
 
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isRecording])
+  }, [recorder.isRecording])
+
+  if (!segment) return
 
   return (
     <div className="recorder">
-      {recordedUrl ? (
+      {recorder.recordedUrl ? (
         <div className="recording-container">
-          <audio controls src={recordedUrl} />
-          <button className="icon-btn" onClick={() => setRecordedUrl('')}>
+          <audio controls src={recorder.recordedUrl} />
+          <button className="icon-btn" onClick={recorder.clear}>
             <IconXFilled className="icon" />
           </button>
         </div>
       ) : (
         <div className="recorder-control-btns">
-          {isRecording ? (
-            <button className="icon-btn" onClick={stopRecording}>
+          {recorder.isRecording ? (
+            <button className="icon-btn" onClick={recorder.stop}>
               <IconSquareFilled className="icon" />
             </button>
           ) : (
-            <button className="icon-btn" onClick={() => void startRecording()}>
+            <button className="icon-btn" onClick={() => void recorder.start()}>
               <IconMicrophone className="icon" />
             </button>
           )}

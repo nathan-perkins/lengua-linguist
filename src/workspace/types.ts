@@ -56,3 +56,11 @@ export type Player = {
 }
 
 export type LoopAction = 'create' | 'merge'
+
+export type Recorder = {
+  isRecording: boolean
+  recordedUrl: string | null
+  start: () => Promise<void>
+  stop: () => void
+  clear: () => void
+}
