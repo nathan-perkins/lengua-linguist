@@ -11,13 +11,13 @@ export default function Workspace() {
   const { videoId } = useParams({ from: '/app/workspace/$videoId' })
   const youtubeUrl = createYouTubeUrl(videoId)
   const player = usePlayer(youtubeUrl)
-  const activeLoop = player.state.activeLoops.find((loop) => loop.isCurrent && loop.end !== null)
+  const viewingLoop = player.state.activeLoops.find((loop) => loop.isCurrent && loop.end !== null)
 
   return (
     <div className={`workspace${player.state.isActiveLoop ? ' active' : ''}`}>
       {player.state.isActiveLoop && <LoopSequenceManager player={player} />}
       <YouTubeVideo player={player} />
-      {!!activeLoop && <Recorder loop={activeLoop} />}
+      {!!viewingLoop && <Recorder loop={viewingLoop} />}
       <ControlPanel player={player} />
     </div>
   )

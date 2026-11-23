@@ -1,31 +1,33 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Recorder } from '../types'
 
-export function useRecorder(segmentKey: string) {
+export function useRecorder(loopKey: string) {
   const [isRecording, setIsRecording] = useState(false)
   const [recordedUrl, setRecordedUrl] = useState<string | null>(() =>
-    sessionStorage.getItem(segmentKey)
+    sessionStorage.getItem(loopKey)
   )
 
+  const loopKeyRef = useRef(loopKey)
   const mediaStream = useRef<MediaStream>(null)
   const mediaRecorder = useRef<MediaRecorder>(null)
   const chunks = useRef<Blob[]>([])
 
   useEffect(() => {
+    loopKeyRef.current = loopKey
     setIsRecording(false)
     chunks.current = []
-
-    setRecordedUrl(sessionStorage.getItem(segmentKey))
+    setRecordedUrl(sessionStorage.getItem(loopKey))
 
     return () => {
       if (mediaRecorder.current?.state === 'recording') {
         mediaRecorder.current.stop()
       }
     }
-  }, [segmentKey])
+  }, [loopKey])
 
   const start = async () => {
     try {
+      chunks.current = []
       setIsRecording(true)
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
       mediaStream.current = stream
@@ -37,11 +39,10 @@ export function useRecorder(segmentKey: string) {
 
       mediaRecorder.current.onstop = () => {
         const recordedBlob = new Blob(chunks.current, { type: 'audio/webm' })
-
         const reader = new FileReader()
         reader.onloadend = () => {
           const data = reader.result as string
-          sessionStorage.setItem(segmentKey, data)
+          sessionStorage.setItem(loopKeyRef.current, data)
           setRecordedUrl(data)
         }
         reader.readAsDataURL(recordedBlob)
@@ -55,6 +56,7 @@ export function useRecorder(segmentKey: string) {
       mediaRecorder.current.start()
     } catch (error) {
       console.error('Error accessing microphone:', error)
+      setIsRecording(false)
     }
   }
 
@@ -67,7 +69,7 @@ export function useRecorder(segmentKey: string) {
 
   const clear = () => {
     if (recordedUrl) {
-      sessionStorage.removeItem(segmentKey)
+      sessionStorage.removeItem(loopKeyRef.current)
       setRecordedUrl(null)
       chunks.current = []
     }
