@@ -1,17 +1,16 @@
 import { useEffect } from 'react'
 import { IconMicrophone, IconSquareFilled, IconXFilled } from '@tabler/icons-react'
-import type { Player } from '../types'
+import type { TimelineLoop } from '../types'
 import { useRecorder } from '../hooks/useRecorder'
 import '../css/Recorder.css'
 
 type RecorderProps = {
-  player: Player
+  loop: TimelineLoop
 }
 
-export default function Recorder({ player }: RecorderProps) {
-  const segment = player.state.activeLoops.find((loop) => loop.isCurrent && !loop.isPending)
-  const segmentKey = `rec:${segment?.id}`
-  const recorder = useRecorder(segmentKey)
+export default function Recorder({ loop }: RecorderProps) {
+  const loopKey = `rec:${loop.id}`
+  const recorder = useRecorder(loopKey)
 
   useEffect(() => {
     const keyDown = async (e: KeyboardEvent) => {
@@ -34,8 +33,6 @@ export default function Recorder({ player }: RecorderProps) {
 
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [recorder.isRecording])
-
-  if (!segment) return
 
   return (
     <div className="recorder">
