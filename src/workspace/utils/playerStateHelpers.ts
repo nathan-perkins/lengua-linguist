@@ -23,15 +23,13 @@ export const stepForward = (state: PlayerState): PlayerState => {
 
   if (index !== state.activeLoops.length - 1) return selectLoop(state, index + 1)
 
-  const nextId = Math.max(...state.activeLoops.map((loop) => loop.id)) + 1
-
   return {
     ...state,
     activeLoops: [
       ...state.activeLoops.map((loop) => ({ ...loop, isCurrent: false })),
       {
-        id: nextId,
-        title: `Loop ${nextId + 1}`,
+        id: crypto.randomUUID(),
+        title: `Loop ${index + 2}`,
         start: loop.end!,
         end: null,
         isCurrent: true,
