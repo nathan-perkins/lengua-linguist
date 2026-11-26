@@ -1,16 +1,15 @@
 import { useEffect } from 'react'
 import { IconMicrophone, IconSquareFilled, IconXFilled } from '@tabler/icons-react'
-import type { TimelineLoop } from '../types'
+import type { Player } from '../types'
 import { useRecorder } from '../hooks/useRecorder'
 import '../css/Recorder.css'
 
 type RecorderProps = {
-  loop: TimelineLoop
+  player: Player
 }
 
-export default function Recorder({ loop }: RecorderProps) {
-  const loopKey = `rec:${loop.id}`
-  const recorder = useRecorder(loopKey)
+export default function Recorder({ player }: RecorderProps) {
+  const recorder = useRecorder(player)
 
   useEffect(() => {
     const keyDown = async (e: KeyboardEvent) => {
@@ -19,10 +18,10 @@ export default function Recorder({ loop }: RecorderProps) {
       e.preventDefault()
 
       if (e.code === 'KeyR') {
-        if (recorder.isRecording) {
+        if (recorder?.isRecording) {
           recorder.stop()
         } else {
-          await recorder.start()
+          await recorder?.start()
         }
       }
     }
@@ -32,13 +31,17 @@ export default function Recorder({ loop }: RecorderProps) {
     window.addEventListener('keydown', handleKeyDown)
 
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [recorder.isRecording])
+  }, [recorder?.isRecording, recorder?.start, recorder?.stop])
+
+  const loop = player.state.activeLoops.find((loop) => loop.isCurrent && loop.end !== null)
+
+  if (!recorder || !loop) return
 
   return (
     <div className="recorder">
-      {recorder.recordedUrl ? (
+      {loop.recordedUrl ? (
         <div className="recording-container">
-          <audio controls src={recorder.recordedUrl} />
+          <audio controls src={loop.recordedUrl} />
           <button className="icon-btn" onClick={recorder.clear}>
             <IconXFilled className="icon" />
           </button>

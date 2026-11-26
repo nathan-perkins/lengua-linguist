@@ -1,29 +1,15 @@
-import { useEffect, useRef, useState } from 'react'
-import type { Recorder } from '../types'
+import { useRef, useState } from 'react'
+import type { Player, Recorder } from '../types'
 
-export function useRecorder(loopKey: string) {
+export function useRecorder(player: Player) {
   const [isRecording, setIsRecording] = useState(false)
-  const [recordedUrl, setRecordedUrl] = useState<string | null>(() =>
-    sessionStorage.getItem(loopKey)
-  )
 
-  const loopKeyRef = useRef(loopKey)
   const mediaStream = useRef<MediaStream>(null)
   const mediaRecorder = useRef<MediaRecorder>(null)
   const chunks = useRef<Blob[]>([])
 
-  useEffect(() => {
-    loopKeyRef.current = loopKey
-    setIsRecording(false)
-    chunks.current = []
-    setRecordedUrl(sessionStorage.getItem(loopKey))
-
-    return () => {
-      if (mediaRecorder.current?.state === 'recording') {
-        mediaRecorder.current.stop()
-      }
-    }
-  }, [loopKey])
+  const loop = player.state.activeLoops.find((loop) => loop.isCurrent && loop.end !== null)
+  if (!loop) return
 
   const start = async () => {
     try {
@@ -42,8 +28,7 @@ export function useRecorder(loopKey: string) {
         const reader = new FileReader()
         reader.onloadend = () => {
           const data = reader.result as string
-          sessionStorage.setItem(loopKeyRef.current, data)
-          setRecordedUrl(data)
+          player.handlers.handleUpdateRecording(loop.id, data)
         }
         reader.readAsDataURL(recordedBlob)
 
@@ -68,12 +53,11 @@ export function useRecorder(loopKey: string) {
   }
 
   const clear = () => {
-    if (recordedUrl) {
-      sessionStorage.removeItem(loopKeyRef.current)
-      setRecordedUrl(null)
+    if (loop.recordedUrl !== null) {
+      player.handlers.handleUpdateRecording(loop.id, null)
       chunks.current = []
     }
   }
 
-  return { isRecording, recordedUrl, start, stop, clear } satisfies Recorder
+  return { isRecording, start, stop, clear } satisfies Recorder
 }

@@ -3,6 +3,8 @@ export type TimelineLoop = {
   title: string
   start: number
   end: number | null
+  recordedUrl: string | null
+  isRecorded: boolean
   isCurrent: boolean
   isPending: boolean
 }
@@ -47,6 +49,7 @@ export type PlayerHandlers = {
   handleNewLoop: () => void
   handleMergeLoop: () => void
   handleUndo: () => void
+  handleUpdateRecording: (loopId: string, recordedUrl: string | null) => void
 }
 
 export type Player = {
@@ -59,7 +62,7 @@ export type LoopAction = 'create' | 'merge'
 
 export type Recorder = {
   isRecording: boolean
-  recordedUrl: string | null
+  // recordedUrl: string | null
   start: () => Promise<void>
   stop: () => void
   clear: () => void

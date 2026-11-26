@@ -32,6 +32,8 @@ export const stepForward = (state: PlayerState): PlayerState => {
         title: `Loop ${index + 2}`,
         start: loop.end!,
         end: null,
+        recordedUrl: null,
+        isRecorded: false,
         isCurrent: true,
         isPending: true
       }

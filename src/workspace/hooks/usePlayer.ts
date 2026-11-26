@@ -147,6 +147,8 @@ export function usePlayer(url: string) {
               title: 'Loop 1',
               start: prevState.playedSeconds,
               end: null,
+              recordedUrl: null,
+              isRecorded: false,
               isCurrent: true,
               isPending: true
             }
@@ -234,6 +236,15 @@ export function usePlayer(url: string) {
     if (playerRef.current && target) playerRef.current.currentTime = target.start
   }
 
+  const handleUpdateRecording = (loopId: string, recordedUrl: string | null) => {
+    setState((prevState) => ({
+      ...prevState,
+      activeLoops: prevState.activeLoops.map((loop) =>
+        loop.id === loopId ? { ...loop, recordedUrl, isRecorded: recordedUrl !== null } : loop
+      )
+    }))
+  }
+
   const handlers: PlayerHandlers = {
     handlePlay,
     handlePause,
@@ -253,7 +264,8 @@ export function usePlayer(url: string) {
     handleJumpToLatest,
     handleNewLoop,
     handleMergeLoop,
-    handleUndo
+    handleUndo,
+    handleUpdateRecording
   }
 
   return {
