@@ -7,9 +7,9 @@ import {
   mergeLoop,
   selectLoop,
   stepBackward,
-  stepForward
+  stepForward,
+  undo
 } from '../utils/playerStateHelpers'
-import { usePrevious } from './usePrevious'
 
 const initializeState = (url: string) =>
   ({
@@ -29,13 +29,14 @@ const initializeState = (url: string) =>
     loadedSeconds: 0,
     playedSeconds: 0,
     isActiveLoop: false,
-    activeLoops: []
+    activeLoops: [],
+    undoStack: [],
+    redoStack: []
   }) satisfies PlayerState
 
 export function usePlayer(url: string) {
   const playerRef = useRef<HTMLVideoElement>(null)
   const [state, setState] = useState<PlayerState>(() => initializeState(url))
-  const previousLoops = usePrevious(state.activeLoops)
 
   const currentLoop = getCurrent(state).loop
   const currentLoopIndex = getCurrent(state).index
@@ -226,13 +227,13 @@ export function usePlayer(url: string) {
 
   const handleUndo = () => {
     const { index } = getCurrent(state)
-    if (!index || index === getCurrent(jumpToFirst(state)).index || !previousLoops) return
+    if (!index || index === getCurrent(jumpToFirst(state)).index || state.undoStack.length < 1)
+      return
 
-    const prevState = { ...state, activeLoops: previousLoops }
+    const next = undo(state)
+    setState(next)
 
-    setState(prevState)
-
-    const target = getCurrent(prevState).loop
+    const target = getCurrent(next).loop
     if (playerRef.current && target) playerRef.current.currentTime = target.start
   }
 

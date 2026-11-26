@@ -27,6 +27,8 @@ export type PlayerState = {
   playedSeconds: number
   isActiveLoop: boolean
   activeLoops: Array<TimelineLoop>
+  undoStack: Array<Array<TimelineLoop>>
+  redoStack: Array<Array<TimelineLoop>>
 }
 
 export type PlayerHandlers = {
@@ -58,11 +60,8 @@ export type Player = {
   handlers: PlayerHandlers
 }
 
-export type LoopAction = 'create' | 'merge'
-
 export type Recorder = {
   isRecording: boolean
-  // recordedUrl: string | null
   start: () => Promise<void>
   stop: () => void
   clear: () => void
