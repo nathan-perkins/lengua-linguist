@@ -46,6 +46,7 @@
 }
 
 .loop-entry {
+  position: relative;
   background: var(--bg-elevated-high);
   color: inherit;
   text-align: left;
@@ -69,4 +70,11 @@
   &:hover {
     border-color: var(--accent);
   }
+}
+
+.waveform-icon {
+  position: absolute;
+  transform: translateY(-50%);
+  top: 50%;
+  right: 1rem;
 }

@@ -1,4 +1,4 @@
-import { IconArrowBackUp, IconArrowMerge, IconPlus } from '@tabler/icons-react'
+import { IconArrowBackUp, IconArrowMerge, IconPlus, IconWaveform } from '@tabler/icons-react'
 import type { Player } from '../types'
 import '../css/LoopSequenceManager.css'
 
@@ -14,7 +14,7 @@ export default function LoopSequenceManager({ player }: LoopSequenceManagerProps
         <button type="button" className="add-loop-btn" onClick={player.handlers.handleNewLoop}>
           <IconPlus />
         </button>
-        <button type="button" className="undo-loop-btn" onClick={player.handlers.handleUndoLoop}>
+        <button type="button" className="undo-loop-btn" onClick={player.handlers.handleUndo}>
           <IconArrowBackUp />
         </button>
         <button type="button" className="merge-loops-btn" onClick={player.handlers.handleMergeLoop}>
@@ -33,6 +33,7 @@ export default function LoopSequenceManager({ player }: LoopSequenceManagerProps
               >
                 <span>{`${loop.start.toFixed(2)}s - ${loop.end!.toFixed(2)}s`}</span>
                 <p>{loop.title}</p>
+                {loop.isRecorded && <IconWaveform className="waveform-icon" />}
               </button>
             )
           })}
