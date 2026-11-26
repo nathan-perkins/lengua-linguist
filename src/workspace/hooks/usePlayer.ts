@@ -237,6 +237,8 @@ export function usePlayer(url: string) {
     if (playerRef.current && target) playerRef.current.currentTime = target.start
   }
 
+  const handleRedo = () => console.log('redo')
+
   const handleUpdateRecording = (loopId: string, recordedUrl: string | null) => {
     setState((prevState) => ({
       ...prevState,
@@ -266,6 +268,7 @@ export function usePlayer(url: string) {
     handleNewLoop,
     handleMergeLoop,
     handleUndo,
+    handleRedo,
     handleUpdateRecording
   }
 

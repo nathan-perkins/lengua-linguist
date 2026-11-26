@@ -18,8 +18,9 @@
 }
 
 .add-loop-btn,
+.merge-loops-btn,
 .undo-loop-btn,
-.merge-loops-btn {
+.redo-loop-btn {
   background: inherit;
   color: inherit;
   display: flex;

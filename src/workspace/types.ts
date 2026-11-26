@@ -51,6 +51,7 @@ export type PlayerHandlers = {
   handleNewLoop: () => void
   handleMergeLoop: () => void
   handleUndo: () => void
+  handleRedo: () => void
   handleUpdateRecording: (loopId: string, recordedUrl: string | null) => void
 }
 
