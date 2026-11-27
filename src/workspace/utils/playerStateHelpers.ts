@@ -25,6 +25,8 @@ export const stepForward = (state: PlayerState): PlayerState => {
 
   const staged = undoStack.add(state)
 
+  if (staged.redoStack.length > 0) staged.redoStack = []
+
   return {
     ...staged,
     activeLoops: [
@@ -49,6 +51,8 @@ export const mergeLoop = (state: PlayerState): PlayerState => {
 
   const staged = undoStack.add(state)
 
+  if (staged.redoStack.length > 0) staged.redoStack = []
+
   const previous = state.activeLoops[index - 1]
   const merged = {
     ...previous,
@@ -70,15 +74,37 @@ export const jumpToFirst = (state: PlayerState) => selectLoop(state, 0)
 export const jumpToLatest = (state: PlayerState) => selectLoop(state, state.activeLoops.length - 1)
 
 export const undo = (state: PlayerState): PlayerState => {
-  const undone = { ...state, activeLoops: state.undoStack.at(-1) ?? state.activeLoops }
+  const staged = redoStack.add(state)
+  const undone = { ...staged, activeLoops: staged.undoStack.at(-1) ?? staged.activeLoops }
   return undoStack.remove(undone)
+}
+
+export const redo = (state: PlayerState): PlayerState => {
+  const staged = undoStack.add(state)
+  const redone = { ...staged, activeLoops: staged.redoStack.at(-1) ?? staged.activeLoops }
+  return redoStack.remove(redone)
 }
 
 const undoStack = {
   add: (state: PlayerState) => {
     return { ...state, undoStack: [...state.undoStack, state.activeLoops] }
   },
+
   remove: (state: PlayerState) => {
     return { ...state, undoStack: state.undoStack.slice(0, -1) }
+  }
+}
+
+const redoStack = {
+  add: (state: PlayerState) => {
+    return { ...state, redoStack: [...state.redoStack, state.activeLoops] }
+  },
+
+  remove: (state: PlayerState) => {
+    return { ...state, redoStack: state.redoStack.slice(0, -1) }
+  },
+
+  clear: (state: PlayerState) => {
+    return { ...state, redoStack: [] }
   }
 }

@@ -5,6 +5,7 @@ import {
   jumpToFirst,
   jumpToLatest,
   mergeLoop,
+  redo,
   selectLoop,
   stepBackward,
   stepForward,
@@ -237,7 +238,15 @@ export function usePlayer(url: string) {
     if (playerRef.current && target) playerRef.current.currentTime = target.start
   }
 
-  const handleRedo = () => console.log('redo')
+  const handleRedo = () => {
+    if (state.redoStack.length < 1) return
+
+    const next = redo(state)
+    setState(next)
+
+    const target = getCurrent(next).loop
+    if (playerRef.current && target) playerRef.current.currentTime = target.start
+  }
 
   const handleUpdateRecording = (loopId: string, recordedUrl: string | null) => {
     setState((prevState) => ({
