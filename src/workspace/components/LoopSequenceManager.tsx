@@ -13,6 +13,9 @@ type LoopSequenceManagerProps = {
 }
 
 export default function LoopSequenceManager({ player }: LoopSequenceManagerProps) {
+  const loopCount = player.state.activeLoops.length
+  const isEmpty = (stack: Array<any>) => stack.length === 0
+
   return (
     <div className="loop-sequence-manager">
       <div className="sequence-header">
@@ -20,13 +23,28 @@ export default function LoopSequenceManager({ player }: LoopSequenceManagerProps
         <button type="button" className="add-loop-btn" onClick={player.handlers.handleNewLoop}>
           <IconPlus />
         </button>
-        <button type="button" className="merge-loops-btn" onClick={player.handlers.handleMergeLoop}>
+        <button
+          type="button"
+          className="merge-loops-btn"
+          disabled={loopCount < 2}
+          onClick={player.handlers.handleMergeLoop}
+        >
           <IconArrowMerge />
         </button>
-        <button type="button" className="undo-loop-btn" onClick={player.handlers.handleUndo}>
+        <button
+          type="button"
+          className="undo-loop-btn"
+          disabled={isEmpty(player.state.undoStack)}
+          onClick={player.handlers.handleUndo}
+        >
           <IconArrowBackUp />
         </button>
-        <button type="button" className="redo-loop-btn" onClick={player.handlers.handleRedo}>
+        <button
+          type="button"
+          className="redo-loop-btn"
+          disabled={isEmpty(player.state.redoStack)}
+          onClick={player.handlers.handleRedo}
+        >
           <IconArrowForwardUp />
         </button>
       </div>

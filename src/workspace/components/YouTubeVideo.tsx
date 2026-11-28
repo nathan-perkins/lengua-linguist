@@ -29,6 +29,7 @@ export default function YouTubeVideo({
       if (e.code === 'ArrowRight' && e.shiftKey) handlers.handleJumpToLatest()
       if (e.code === 'KeyM' && e.shiftKey) handlers.handleMergeLoop()
       if (e.code === 'KeyZ' && (e.ctrlKey || e.metaKey)) handlers.handleUndo()
+      if (e.code === 'KeyZ' && e.shiftKey && (e.ctrlKey || e.metaKey)) handlers.handleRedo()
     }
 
     window.addEventListener('keydown', handleKeyDown)

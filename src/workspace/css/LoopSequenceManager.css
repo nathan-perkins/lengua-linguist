@@ -27,7 +27,12 @@
   justify-content: center;
   align-items: center;
 
-  &:hover {
+  &:disabled {
+    opacity: 0.5;
+    cursor: auto;
+  }
+
+  &:not(:disabled):hover {
     color: var(--accent);
   }
 }
