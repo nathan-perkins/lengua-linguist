@@ -146,6 +146,7 @@ export function usePlayer(url: string) {
         : [
             {
               id: crypto.randomUUID(),
+              sequence: 1,
               title: 'Loop 1',
               start: prevState.playedSeconds,
               end: null,

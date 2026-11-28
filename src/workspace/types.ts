@@ -1,5 +1,6 @@
 export type TimelineLoop = {
   id: string
+  sequence: number
   title: string
   start: number
   end: number | null

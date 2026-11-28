@@ -27,13 +27,16 @@ export const stepForward = (state: PlayerState): PlayerState => {
 
   if (staged.redoStack.length > 0) staged.redoStack = []
 
+  const nextSequence = Math.max(...state.activeLoops.map((loop) => loop.sequence)) + 1
+
   return {
     ...staged,
     activeLoops: [
       ...state.activeLoops.map((loop) => ({ ...loop, isCurrent: false })),
       {
         id: crypto.randomUUID(),
-        title: `Loop ${index + 2}`,
+        sequence: nextSequence,
+        title: `Loop ${nextSequence}`,
         start: loop.end!,
         end: null,
         recordedUrl: null,
