@@ -227,9 +227,7 @@ export function usePlayer(url: string) {
   }
 
   const handleUndo = () => {
-    const { index } = getCurrent(state)
-    if (!index || index === getCurrent(jumpToFirst(state)).index || state.undoStack.length < 1)
-      return
+    if (state.undoStack.length < 1) return
 
     const next = undo(state)
     setState(next)
