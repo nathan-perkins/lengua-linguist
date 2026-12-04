@@ -26,12 +26,13 @@
 }
 
 .youtube-results-container .tag {
-  background: var(--theme, --accent);
+  color: var(--text-muted);
   font-size: 0.625rem;
   margin-top: auto;
   align-self: flex-start;
   padding: 0.25rem 0.5rem;
   border-radius: 50px;
+  border: 1px solid var(--accent);
 }
 
 .youtube-search-result-btn {

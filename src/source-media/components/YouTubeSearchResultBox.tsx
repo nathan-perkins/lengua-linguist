@@ -1,6 +1,5 @@
 import { Link } from '@tanstack/react-router'
 import type { YouTubeVideo } from '../schemas'
-import languageMap from '../../shared/languageMap.json'
 import '../css/YouTubeSearchResultBox.css'
 
 type VideoOptionProps = {
@@ -8,8 +7,8 @@ type VideoOptionProps = {
 }
 
 export default function YouTubeSearchResultBox({ result }: VideoOptionProps) {
-  const langKey = result.snippet.defaultLanguage as keyof typeof languageMap
-  const langData = languageMap[langKey]
+  const languageName = new Intl.DisplayNames(['en'], { type: 'language' })
+  const language = languageName.of(result.snippet.defaultLanguage)
 
   return (
     <Link
@@ -26,9 +25,7 @@ export default function YouTubeSearchResultBox({ result }: VideoOptionProps) {
         <div className="info">
           <h3 className="video-title">{result.snippet.title}</h3>
           <p>{result.snippet.channelTitle}</p>
-          <span className="tag" style={{ '--theme': langData.theme } as React.CSSProperties}>
-            {langData ? langData.language : null}
-          </span>
+          <span className="tag">{language?.trim() ? language : null}</span>
         </div>
       </div>
     </Link>
