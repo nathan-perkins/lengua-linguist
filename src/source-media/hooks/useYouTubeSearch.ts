@@ -7,16 +7,16 @@ export function useYouTubeSearch(rawQuery: string) {
   const status: QueryStatus = input ? 'active' : 'idle'
 
   const {
-    data: searchResults = [],
-    isPending,
+    data: results = [],
+    isLoading,
     isError,
     error
   } = useQuery(mediaQueryOptions.search(input, status))
 
   return {
-    searchResults,
-    isSearchPending: isPending,
-    isSearchError: isError,
-    searchError: error
+    results,
+    isLoading,
+    isError,
+    error
   }
 }

@@ -7,16 +7,16 @@ export function useYouTubeVideo(rawIds: string[]) {
   const status: QueryStatus = videoIds ? 'active' : 'idle'
 
   const {
-    data: videoResults = [],
+    data: results = [],
     isPending,
     isError,
     error
   } = useQuery(mediaQueryOptions.videos(videoIds, status))
 
   return {
-    videoResults,
-    isVideoPending: isPending,
-    isVideoError: isError,
-    videoError: error
+    results,
+    isPending,
+    isError,
+    error
   }
 }
