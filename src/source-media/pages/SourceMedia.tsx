@@ -41,28 +41,24 @@ export default function SourceMedia() {
     <div className="source-media">
       <QueryForm initialQuery={q} handleSubmit={handleSearchSubmit} />
       <div className="search-results-container">
-        <p>
-          {previousVideoId && !search.isLoading && search.results.length < 1
-            ? 'Resume with previous video'
-            : q || search.isLoading || search.results
-              ? `Results for "${q}"`
-              : null}
-        </p>
+        {q.trim() === '' && previousVideoId && video.results.length === 1 && (
+          <>
+            <span>Resume with previous video</span>
+            <YouTubeSearchResultBox result={video.results[0]} />
+          </>
+        )}
+
         {search.isLoading && <FadeLoader color="var(--accent" />}
-        {video.results && !search.isLoading && video.results.length > 0 && (
-          <div className="video-results">
-            {search.results.length < 1 &&
-              video.results &&
-              video.results.length > 0 &&
-              video.results.map((result) => (
+
+        {q.trim() !== '' && search.results.length > 0 && (
+          <>
+            <span>{`Results for "${q}"`}</span>
+            <div className="video-results">
+              {search.results.map((result) => (
                 <YouTubeSearchResultBox key={result.id} result={result} />
               ))}
-            {search.results &&
-              search.results.length > 0 &&
-              search.results.map((result) => (
-                <YouTubeSearchResultBox key={result.id} result={result} />
-              ))}
-          </div>
+            </div>
+          </>
         )}
       </div>
     </div>

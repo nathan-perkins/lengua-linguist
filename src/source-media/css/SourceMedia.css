@@ -15,7 +15,7 @@
   flex-direction: column;
   margin-top: 3rem;
 
-  p {
+  span {
     font-size: 0.75rem;
     color: var(--text-muted);
     margin-bottom: 0.5rem;
