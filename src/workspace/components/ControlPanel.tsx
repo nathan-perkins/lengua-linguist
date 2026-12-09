@@ -16,6 +16,8 @@ type ControlPanelProps = {
 }
 
 export default function ControlPanel({ player: { state, handlers } }: ControlPanelProps) {
+  const popoverId = 'playback-panel'
+
   return (
     <div className="control-panel">
       <div className="timeline-container">
@@ -40,13 +42,19 @@ export default function ControlPanel({ player: { state, handlers } }: ControlPan
           <IconPlayerSkipForwardFilled className="icon" />
         </button>
         <span>{format(state.playedSeconds)}</span>
-        <span>{state.playbackRate.toFixed(1)}</span>
+        <button className="playback-btn" popoverTarget={popoverId}>
+          {state.playbackRate.toFixed(1)}
+        </button>
         <button
           className={`icon-btn loop-control-btn ${state.isActiveLoop ? 'active' : ''}`}
           onClick={handlers.handleToggleLoops}
         >
           <IconRepeat className="icon" />
         </button>
+      </div>
+
+      <div id={popoverId} popover="auto" className="popover">
+        <span>stage</span>
       </div>
     </div>
   )

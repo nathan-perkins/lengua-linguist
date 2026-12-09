@@ -39,3 +39,21 @@
 .control-icons .active {
   color: var(--accent);
 }
+
+.playback-btn {
+  background: transparent;
+  color: inherit;
+  align-self: first baseline;
+}
+
+.popover {
+  position-area: block-start span-inline-end;
+  position-try-fallbacks: flip-block, flip-inline;
+  margin-block-end: 0.5rem;
+
+  background: var(--bg-elevated-high);
+  color: inherit;
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+}
