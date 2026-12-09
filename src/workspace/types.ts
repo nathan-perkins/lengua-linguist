@@ -43,6 +43,7 @@ export type PlayerHandlers = {
   handleSeeked: () => void
   handleIncreasePlaybackSpeed: () => void
   handleDecreasePlaybackSpeed: () => void
+  handleSetPlaybackSpeed: (speed: number) => void
   handleToggleLoops: () => void
   handleSelectLoop: (selectedLoop: TimelineLoop) => void
   handleLoopBackwardStep: () => void

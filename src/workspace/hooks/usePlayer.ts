@@ -137,6 +137,9 @@ export function usePlayer(url: string) {
     setState((prevState) => ({ ...prevState, playbackRate: prevState.playbackRate - 0.1 }))
   }
 
+  const handleSetPlaybackSpeed = (speed: number) =>
+    setState((prevState) => ({ ...prevState, playbackRate: speed }))
+
   const handleToggleLoops = () => {
     setState((prevState) => ({
       ...prevState,
@@ -267,6 +270,7 @@ export function usePlayer(url: string) {
     handleSeeked,
     handleIncreasePlaybackSpeed,
     handleDecreasePlaybackSpeed,
+    handleSetPlaybackSpeed,
     handleToggleLoops,
     handleSelectLoop,
     handleLoopBackwardStep,
