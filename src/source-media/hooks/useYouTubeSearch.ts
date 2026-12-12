@@ -8,6 +8,7 @@ export function useYouTubeSearch(rawQuery: string) {
 
   const {
     data: results = [],
+    isSuccess,
     isLoading,
     isError,
     error
@@ -15,6 +16,7 @@ export function useYouTubeSearch(rawQuery: string) {
 
   return {
     results,
+    isSuccess,
     isLoading,
     isError,
     error
