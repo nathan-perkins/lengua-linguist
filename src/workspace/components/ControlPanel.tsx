@@ -46,7 +46,7 @@ export default function ControlPanel({ player: { state, handlers } }: ControlPan
         </button>
         <span>{format(state.playedSeconds)}</span>
         <button className="playback-btn" popoverTarget={popoverRef.current?.id}>
-          {`Playback speed: ${state.playbackRate.toFixed(1)}`}
+          {`${state.playbackRate.toFixed(1)}x`}
         </button>
         <button
           className={`icon-btn loop-control-btn ${state.isActiveLoop ? 'active' : ''}`}
@@ -64,7 +64,7 @@ export default function ControlPanel({ player: { state, handlers } }: ControlPan
                 onClick={() => handlers.handleSetPlaybackSpeed(value)}
                 onDoubleClick={() => popoverRef.current?.hidePopover()}
               >
-                {value.toFixed(1)}
+                {`${value.toFixed(1)}x`}
               </button>
             </li>
           ))}
