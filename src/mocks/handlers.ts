@@ -1,80 +1,25 @@
 import { http, HttpResponse } from 'msw'
-import type { YouTubeVideo } from '../source-media/schemas'
+import { mockVideoResponse } from './mocks'
 
 export const handlers = [
   http.get('/api/youtube/search', ({ request }) => {
     const url = new URL(request.url)
     const searchQuery = url.searchParams.get('q')?.trim()
 
-    if (!searchQuery) {
-      return HttpResponse.json({ error: 'Missing query param q' }, { status: 400 })
-    }
+    if (!searchQuery) return HttpResponse.json({ error: 'Missing query param q' }, { status: 400 })
 
-    const items =
-      searchQuery.toLowerCase() === 'kriiispy' ? mockVideos.map((video) => toVideo(video)) : []
-
-    return HttpResponse.json({
-      kind: 'youtube#videoListResponse',
-      etag: 'mock-etag',
-      pageInfo: { totalResults: items.length, resultsPerPage: items.length },
-      items
-    })
+    return HttpResponse.json(mockVideoResponse)
   }),
 
   http.get('/api/youtube/videos', ({ request }) => {
     const url = new URL(request.url)
     const idQuery = url.searchParams.get('id')
 
-    if (!idQuery) {
-      return HttpResponse.json({ error: 'Missing query param id' }, { status: 400 })
-    }
+    if (!idQuery) return HttpResponse.json({ error: 'Missing query param id' }, { status: 400 })
 
-    const items = mockVideos.filter((video) => video.id === idQuery).map((video) => toVideo(video))
+    const ids = idQuery.split(',')
+    const items = mockVideoResponse.items.filter((video) => ids.includes(video.id))
 
-    return HttpResponse.json({
-      kind: 'youtube#videoListResponse',
-      etag: 'mock-etag',
-      pageInfo: { totalResults: items.length, resultsPerPage: items.length },
-      items
-    })
+    return HttpResponse.json({ ...mockVideoResponse, items })
   })
 ]
-
-const mockVideos = [
-  {
-    kind: 'youtube#video',
-    id: 'pG0zn5Hvse8',
-    title: 'Nu Disciples',
-    description: 'First video for kriiispy search',
-    channelTitle: 'KRIIISPY !',
-    defaultLanguage: 'en'
-  },
-  {
-    kind: 'youtube#video',
-    id: 'JmgBtUM5opI',
-    title: 'GODS TIMING',
-    description: 'Second video for kriiispy search',
-    channelTitle: 'KRIIISPY !',
-    defaultLanguage: 'en'
-  }
-]
-
-function toVideo(video: (typeof mockVideos)[number]) {
-  return {
-    kind: 'youtube#video',
-    id: video.id,
-    snippet: {
-      title: video.title,
-      description: video.description,
-      channelTitle: video.channelTitle,
-      thumbnails: {
-        medium: {
-          url: `https://i.ytimg.com/vi/${video.id}/mqdefault.jpg`,
-          width: 320,
-          height: 180
-        }
-      },
-      defaultLanguage: video.defaultLanguage
-    }
-  } satisfies YouTubeVideo
-}

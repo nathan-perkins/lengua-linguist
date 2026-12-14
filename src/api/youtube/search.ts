@@ -2,12 +2,14 @@ import { createEndpoint } from '../../shared/api/serverHandler'
 import {
   SearchParamsSchema,
   YouTubeSearchListResponseSchema,
-  YouTubeVideoListResponseSchema
+  YouTubeVideoListResponseSchema,
+  type YouTubeSearchListResponse,
+  type YouTubeVideoListResponse
 } from '../../source-media/schemas'
 import { youtubeFetch } from './_lib/_youtubeClient'
 
 const handler = createEndpoint(SearchParamsSchema, async (_, params) => {
-  const rawSearchData = await youtubeFetch<any>('/search', {
+  const rawSearchData = await youtubeFetch<YouTubeSearchListResponse>('/search', {
     q: params.q,
     part: 'snippet',
     type: 'video',
@@ -18,7 +20,7 @@ const handler = createEndpoint(SearchParamsSchema, async (_, params) => {
   const searchResults = searchData.items
   const videoIds = searchResults.map((result) => result.id.videoId).toString()
 
-  const rawVideoData = await youtubeFetch<any>('/videos', {
+  const rawVideoData = await youtubeFetch<YouTubeVideoListResponse>('/videos', {
     id: videoIds,
     part: 'snippet'
   })
