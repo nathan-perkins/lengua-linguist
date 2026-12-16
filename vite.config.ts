@@ -5,7 +5,9 @@ import vercel from 'vite-plugin-vercel/vite'
 import { getVercelEntries } from 'vite-plugin-vercel'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
 
-const entries = await getVercelEntries('src/api', { destination: 'api' })
+const entries = (await getVercelEntries('src/api', { destination: 'api' })).filter(
+  (entry) => !/\.(test|spec)\.[cm]?[jt]sx?$/.test(entry.id)
+)
 
 Object.assign(process.env, loadEnv(process.env.NODE_ENV ?? 'development', process.cwd(), ''))
 
