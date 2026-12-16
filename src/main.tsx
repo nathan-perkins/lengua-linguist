@@ -4,10 +4,16 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { routeTree } from './routeTree.gen'
 import { Analytics } from '@vercel/analytics/react'
+import { NotFound } from './shared/components/NotFound'
 import './index.css'
 
 const queryClient = new QueryClient()
-const router = createRouter({ routeTree })
+const router = createRouter({
+  context: { queryClient },
+  routeTree,
+  scrollRestoration: true,
+  defaultNotFoundComponent: NotFound
+})
 
 declare module '@tanstack/react-router' {
   interface Register {
