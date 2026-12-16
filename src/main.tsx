@@ -12,7 +12,8 @@ const router = createRouter({
   context: { queryClient },
   routeTree,
   scrollRestoration: true,
-  defaultNotFoundComponent: NotFound
+  defaultNotFoundComponent: NotFound,
+  notFoundMode: 'root'
 })
 
 declare module '@tanstack/react-router' {
