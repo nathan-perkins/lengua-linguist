@@ -9,8 +9,11 @@ export default function AppHead() {
 
   return (
     <header className="apphead">
-      <Link className="link" to="/">
+      <Link className="link desktop-link" to="/">
         Lengua<span className="accent">Linguist</span>
+      </Link>
+      <Link className="link mobile-link" to="/">
+        L<span className="accent">L</span>
       </Link>
       {videoId && (
         <div className="source">
