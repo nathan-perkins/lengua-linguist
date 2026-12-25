@@ -15,8 +15,16 @@ export default function Workspace() {
 
   return (
     <div className={`workspace${player.state.isActiveLoop ? ' active' : ''}`}>
-      {player.state.isActiveLoop && <LoopSequenceManager player={player} />}
-      <YouTubeVideo player={player} />
+      <div className="mobile-slider">
+        {player.state.isActiveLoop && (
+          <div className="mobile-slide">
+            <LoopSequenceManager player={player} />
+          </div>
+        )}
+        <div className="mobile-slide">
+          <YouTubeVideo player={player} />
+        </div>
+      </div>
       {!!viewingLoop && <Recorder player={player} />}
       <ControlPanel player={player} />
     </div>
