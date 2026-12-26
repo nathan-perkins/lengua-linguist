@@ -27,9 +27,3 @@
   background: transparent;
   color: var(--text-muted);
 }
-
-@media (max-width: 768px) {
-  .recorder {
-    display: none;
-  }
-}

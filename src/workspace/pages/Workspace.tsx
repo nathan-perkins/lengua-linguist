@@ -22,10 +22,10 @@ export default function Workspace() {
         {player.state.isActiveLoop && (
           <div className="mobile-slide">
             <LoopSequenceManager player={player} />
+            {!!viewingLoop && <Recorder player={player} />}
           </div>
         )}
       </div>
-      {!!viewingLoop && <Recorder player={player} />}
       <ControlPanel player={player} />
     </div>
   )
