@@ -27,3 +27,15 @@
   background: transparent;
   color: var(--text-muted);
 }
+
+@media (max-width: 768px) {
+  .recorder {
+    --recorder-height: 3rem;
+    min-height: var(--recorder-height);
+    justify-content: center;
+  }
+
+  .recording-container audio {
+    height: var(--recorder-height);
+  }
+}
