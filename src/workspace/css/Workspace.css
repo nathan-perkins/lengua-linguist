@@ -26,6 +26,10 @@
   display: contents;
 }
 
+.slide-indicators {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .workspace,
   .workspace.active {
@@ -36,6 +40,10 @@
     padding: 0;
   }
 
+  .workspace.active {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+
   .mobile-slider {
     display: flex;
     min-width: 0;
@@ -44,6 +52,11 @@
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: 0;
+    scrollbar-width: none;
+  }
+
+  .mobile-slider::-webkit-scrollbar {
+    display: none;
   }
 
   .mobile-slide {
@@ -62,6 +75,24 @@
   .mobile-slide > .youtube-video {
     height: auto;
     max-height: 100%;
+  }
+
+  .slide-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .slide-indicators span {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--text-muted);
+  }
+
+  .slide-indicators span.active {
+    background: var(--accent);
   }
 
   .workspace .control-panel {
