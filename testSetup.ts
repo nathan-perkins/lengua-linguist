@@ -1,13 +1,11 @@
-import {
-  expect, beforeAll, afterEach, afterAll
-} from 'vitest'
+import { expect, beforeAll, afterEach, afterAll } from 'vite-plus/test'
 import { cleanup } from '@testing-library/react'
 import * as matchers from '@testing-library/jest-dom/matchers'
 import { server } from './src/mocks/node'
 
 expect.extend(matchers)
 
-beforeAll(() => server.listen({ onUnhandledRequest: 'error' }))
+beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
 afterEach(() => {
   server.resetHandlers()
   cleanup()

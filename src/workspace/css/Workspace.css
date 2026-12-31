@@ -1,0 +1,109 @@
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'youtube-video'
+    'control-panel';
+  gap: 2rem;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.workspace.active {
+  grid-template-columns: 24rem minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) 8rem auto;
+  grid-template-areas:
+    'loop-sequence-manager youtube-video'
+    'loop-sequence-manager recorder'
+    'control-panel control-panel';
+}
+
+.mobile-slider,
+.mobile-slide {
+  display: contents;
+}
+
+.slide-indicators {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .workspace,
+  .workspace.active {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas: none;
+    gap: 0;
+    padding: 0;
+  }
+
+  .workspace.active {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+  }
+
+  .mobile-slider {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0;
+    scrollbar-width: none;
+  }
+
+  .mobile-slider::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-slide {
+    display: flex;
+    flex: 0 0 100%;
+    min-width: 0;
+    padding: 2rem;
+    scroll-snap-align: start;
+  }
+
+  .mobile-slide > .loop-sequence-manager,
+  .mobile-slide > .youtube-video {
+    width: 100%;
+  }
+
+  .mobile-slide > .youtube-video {
+    height: auto;
+    max-height: 100%;
+  }
+
+  .slide-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .slide-indicators span {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--text-muted);
+  }
+
+  .slide-indicators span.active {
+    background: var(--accent);
+  }
+
+  .workspace .control-panel {
+    grid-area: auto;
+    width: 100%;
+    margin: 0;
+  }
+
+  .mobile-slide:has(> :nth-child(2)) {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+}

@@ -1,0 +1,15 @@
+.youtube-video {
+  grid-area: youtube-video;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: auto;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.player {
+  width: 100% !important;
+  height: 100% !important;
+}

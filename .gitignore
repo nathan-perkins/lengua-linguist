@@ -12,6 +12,7 @@ node_modules
 dist
 dist-ssr
 *.local
+coverage
 
 # Editor directories and files
 .vscode/*
@@ -24,3 +25,7 @@ dist-ssr
 *.sln
 *.sw?
 .vercel
+.tanstack
+.vite-hooks
+.vite/
+.vitest/

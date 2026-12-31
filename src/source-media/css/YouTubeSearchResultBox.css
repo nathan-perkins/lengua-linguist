@@ -1,0 +1,87 @@
+.youtube-results-container {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+
+  &:hover {
+    background: var(--bg-elevated);
+    border-color: var(--border);
+  }
+}
+
+.youtube-results-container img {
+  width: clamp(7rem, 25vw, 14rem);
+  border-radius: 2px;
+}
+
+.youtube-results-container .info {
+  display: flex;
+  flex-direction: column;
+}
+
+.youtube-results-container .info h3 {
+  margin-bottom: 0.5rem;
+}
+
+.youtube-results-container .tag {
+  color: var(--text-muted);
+  font-size: 0.625rem;
+  margin-top: auto;
+  align-self: flex-start;
+  padding: 0.25rem 0.5rem;
+  border-radius: 50px;
+  border: 1px solid var(--accent);
+}
+
+.youtube-search-result-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.video-title {
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 480px) {
+  .youtube-results-container {
+    flex-direction: column;
+  }
+
+  .youtube-results-container img {
+    width: 100%;
+  }
+
+  .youtube-results-container .info h3 {
+    font-size: 0.875rem;
+  }
+
+  .youtube-results-container .info p {
+    font-size: 0.75rem;
+  }
+
+  .youtube-results-container .mobile-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 0.25rem;
+  }
+}

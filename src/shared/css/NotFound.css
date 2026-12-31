@@ -1,0 +1,28 @@
+.not-found {
+  display: flex;
+  min-height: 60vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.not-found h1 {
+  margin: 0;
+  font-size: 3.75rem;
+  font-weight: 700;
+}
+
+.not-found p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.not-found a {
+  background: var(--accent);
+  color: var(--bg);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+}
