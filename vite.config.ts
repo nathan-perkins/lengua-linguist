@@ -200,6 +200,11 @@ export default defineConfig({
     sortPackageJson: false,
     ignorePatterns: ['**/routeTree.gen.ts']
   },
+  builder: {
+    async buildApp(builder) {
+      await builder.build(builder.environments.client)
+    }
+  },
   plugins: lazyPlugins(() => [
     tanstackRouter({
       target: 'react',
