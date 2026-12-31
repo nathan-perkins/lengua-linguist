@@ -41,7 +41,7 @@ export default function SourceMedia() {
     <div className="source-media">
       <QueryForm initialQuery={q} handleSubmit={handleSearchSubmit} />
       <div className="search-results-container">
-        {q.trim() === '' && previousVideoId && video.results.length === 1 && (
+        {q.trim() === '' && previousVideoId && video.results.length === 1 && !video.isPending && (
           <>
             <span>Resume with previous video</span>
             <YouTubeSearchResultBox result={video.results[0]} />
