@@ -59,3 +59,17 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+@media (max-width: 768px) {
+  .youtube-results-container .info h3 {
+    font-size: 0.875rem;
+  }
+
+  .youtube-results-container .info p {
+    font-size: 0.75rem;
+  }
+
+  .youtube-results-container .tag {
+    margin-top: 0.25rem;
+  }
+}
