@@ -24,8 +24,10 @@ export default function YouTubeSearchResultBox({ result }: VideoOptionProps) {
         />
         <div className="info">
           <h3 className="video-title">{result.snippet.title}</h3>
-          <p>{result.snippet.channelTitle}</p>
-          <span className="tag">{language?.trim() ? language : null}</span>
+          <div className="mobile-flex">
+            <p>{result.snippet.channelTitle}</p>
+            <span className="tag">{language?.trim() ? language : null}</span>
+          </div>
         </div>
       </div>
     </Link>

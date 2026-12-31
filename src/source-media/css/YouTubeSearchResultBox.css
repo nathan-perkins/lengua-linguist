@@ -60,7 +60,15 @@
   text-overflow: ellipsis;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 480px) {
+  .youtube-results-container {
+    flex-direction: column;
+  }
+
+  .youtube-results-container img {
+    width: 100%;
+  }
+
   .youtube-results-container .info h3 {
     font-size: 0.875rem;
   }
@@ -69,7 +77,11 @@
     font-size: 0.75rem;
   }
 
-  .youtube-results-container .tag {
+  .youtube-results-container .mobile-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
     margin-top: 0.25rem;
   }
 }
